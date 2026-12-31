@@ -1,0 +1,36 @@
+name: CDI-02-P0 - Pilot evolutif
+
+on:
+  push:
+    branches: ['research/cdi-02-p0']
+    paths:
+      - 'evolution/**'
+      - 'simulations/cdi_02_p0.py'
+      - 'tests/test_cdi_02_p0.py'
+      - '.github/workflows/cdi-02-p0.yml'
+      - 'docs/PROTOCOLE_CDI_02_P0.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Tests dedies au laboratoire evolutif
+        run: python -m unittest discover -s tests -p test_cdi_02_p0.py -v
+      - name: Executer les 15 missions
+        run: python -m simulations.cdi_02_p0 --seed 0 --output results/cdi_02_p0
+      - name: Publier les observations et checkpoints
+        uses: actions/upload-artifact@v4
+        with:
+          name: cdi-02-p0-results
+          path: results/cdi_02_p0/
+          if-no-files-found: error
+          retention-days: 30
