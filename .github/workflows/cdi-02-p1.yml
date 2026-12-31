@@ -1,0 +1,48 @@
+name: CDI-02-P1 - Campagne evolutive
+
+on:
+  push:
+    branches: ['research/cdi-02-p0', 'research/cdi-02-p1']
+    paths:
+      - 'simulations/cdi_02_p1.py'
+      - 'tests/test_cdi_02_p1.py'
+      - '.github/workflows/cdi-02-p1.yml'
+      - 'docs/PROTOCOLE_CDI_02_P1.md'
+      - 'simulations/cdi_02_p0.py'
+      - 'evolution/**'
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: "Test technique ou campagne complète (validation humaine)"
+        default: smoke
+        options: [smoke, full]
+
+permissions:
+  contents: read
+
+jobs:
+  campaign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Tester P0 et P1
+        run: python -m unittest discover -s tests -p 'test_cdi_02_p*.py' -v
+      - name: Verifier le plan
+        run: python -m simulations.cdi_02_p1 --describe
+      - name: Executer le test technique
+        if: github.event_name != 'workflow_dispatch' || inputs.mode != 'full'
+        run: python -m simulations.cdi_02_p1 --smoke --output results/cdi_02_p1
+      - name: Executer 1800 missions sur demande explicite
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'full'
+        run: python -m simulations.cdi_02_p1 --run-full --output results/cdi_02_p1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cdi-02-p1-results
+          path: results/cdi_02_p1/
+          if-no-files-found: error
+          retention-days: 30
