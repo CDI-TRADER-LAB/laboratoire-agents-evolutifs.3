@@ -1,0 +1,16 @@
+condition,environment,missions,mean_score,successes,failures,exposures,influenced,positive_transfers,negative_transfers
+communication_temporaire,abondant,75,51.246647493333334,5635,1115,2700,0,0,0
+communication_temporaire,disperse,75,55.72950464,5696,1054,2700,0,0,0
+communication_temporaire,instable,75,52.456447186666665,5639,1111,2700,0,0,0
+communication_temporaire,mixte,300,55.98796448,22974,4026,10800,0,0,0
+communication_temporaire,rare,75,55.32421949333333,5739,1011,2700,0,0,0
+isoles,abondant,75,51.246647493333334,5635,1115,0,0,0,0
+isoles,disperse,75,55.72950464,5696,1054,0,0,0,0
+isoles,instable,75,52.456447186666665,5639,1111,0,0,0,0
+isoles,mixte,300,55.98796448,22974,4026,0,0,0,0
+isoles,rare,75,55.32421949333333,5739,1011,0,0,0,0
+memoire_partagee,abondant,75,51.214199693333335,5632,1118,6750,5,0,5
+memoire_partagee,disperse,75,55.735409106666665,5695,1055,6750,9,0,9
+memoire_partagee,instable,75,52.44821009333333,5636,1114,6750,8,3,5
+memoire_partagee,mixte,300,55.98796448,22974,4026,27000,0,0,0
+memoire_partagee,rare,75,55.32421949333333,5739,1011,6750,0,0,0

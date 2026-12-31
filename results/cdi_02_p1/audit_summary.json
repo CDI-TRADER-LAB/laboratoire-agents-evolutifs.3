@@ -1,0 +1,90 @@
+{
+  "validation": {
+    "missions": 1800,
+    "actions": 162000,
+    "rounds": 54000,
+    "checkpoints": 1800
+  },
+  "condition_summary": {
+    "isoles": {
+      "successes": 45683,
+      "failures": 8317,
+      "collective_exposures": 0,
+      "influenced_actions": 0,
+      "positive_transfers": 0,
+      "negative_transfers": 0,
+      "missions": 600,
+      "mean_score": 54.83858459166667,
+      "success_rate": 0.8459814814814814,
+      "influence_rate": 0.0,
+      "mean_first15": 55.98796448,
+      "mean_last15": 53.68920470333333,
+      "agent_mean_score": {
+        "Explorateur": 18.937176726666667,
+        "Analyste": 18.511557693333334,
+        "Constructeur": 17.389850216666666
+      }
+    },
+    "communication_temporaire": {
+      "successes": 45683,
+      "failures": 8317,
+      "collective_exposures": 21600,
+      "influenced_actions": 0,
+      "positive_transfers": 0,
+      "negative_transfers": 0,
+      "missions": 600,
+      "mean_score": 54.83858459166667,
+      "success_rate": 0.8459814814814814,
+      "influence_rate": 0.0,
+      "mean_first15": 55.98796448,
+      "mean_last15": 53.68920470333333,
+      "agent_mean_score": {
+        "Explorateur": 18.937176726666667,
+        "Analyste": 18.511557693333334,
+        "Constructeur": 17.389850216666666
+      }
+    },
+    "memoire_partagee": {
+      "successes": 45676,
+      "failures": 8324,
+      "collective_exposures": 54000,
+      "influenced_actions": 22,
+      "positive_transfers": 3,
+      "negative_transfers": 19,
+      "missions": 600,
+      "mean_score": 54.834237038333335,
+      "success_rate": 0.8458518518518519,
+      "influence_rate": 0.0004074074074074074,
+      "mean_first15": 55.98796448,
+      "mean_last15": 53.68050959666667,
+      "agent_mean_score": {
+        "Explorateur": 18.937176726666667,
+        "Analyste": 18.511557693333334,
+        "Constructeur": 17.385502665
+      }
+    }
+  },
+  "influenced_by_agent": {
+    "Constructeur": 22
+  },
+  "influenced_by_mission": {
+    "17": 2,
+    "18": 6,
+    "19": 4,
+    "20": 1,
+    "21": 1,
+    "25": 4,
+    "29": 2,
+    "30": 2
+  },
+  "influenced_by_seed": {
+    "103": 6,
+    "108": 6,
+    "113": 1,
+    "114": 2,
+    "118": 7
+  },
+  "mean_expected_delta_changed": -0.19297328104352773,
+  "sum_expected_delta_changed": -4.24541218295761,
+  "primary_delta_percent": -0.007927909455914008
+}
